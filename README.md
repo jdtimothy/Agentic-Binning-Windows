@@ -12,6 +12,7 @@ This is the Windows version of [Agentic Binning for Android](https://github.com/
 ## What you need
 
 - A PC with a **Snapdragon X Elite or X2 Elite** and Windows 11 on ARM.
+- The **latest Qualcomm GPU and NPU drivers** for your PC (from Windows Update's optional driver updates or your PC maker's support page). Older drivers can make photo and video analysis fail with "The vision model failed", while sorting still works. On an X2 Elite Extreme, NPU driver 30.0.230.10000 works and 30.0.220.11010 does not.
 - The **GenieX CLI**. If it isn't installed, Settings offers an Install button that runs `winget install Qualcomm.GenieX.CLI` once you press it (you can also run that yourself). The app finds `geniex.exe` on the PATH or in `%LOCALAPPDATA%\GenieX CLI`; if it doesn't, set the path in Settings.
 - The models. The app can download them with `geniex pull`, or you can pull them yourself:
   ```powershell

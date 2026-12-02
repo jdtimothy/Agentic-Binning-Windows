@@ -10,6 +10,8 @@ Android app's where the features match.
   models on the NPU. Nothing in the app needed to change.
 - With GenieX 0.11.0 or later, setting up a Snapdragon PC no longer needs the
   step that imported a certificate for the NPU.
+- The README now says to use the latest Qualcomm GPU and NPU drivers. With an
+  older NPU driver, photo and video analysis can fail.
 
 ## [1.0.3] — 2026-11-19
 
