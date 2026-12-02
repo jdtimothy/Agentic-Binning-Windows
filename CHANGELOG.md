@@ -4,7 +4,7 @@ All notable changes to Agentic Binning for Windows are listed here. The project
 uses [Semantic Versioning](https://semver.org/). Version numbers follow the
 Android app's where the features match.
 
-## [Unreleased]
+## [1.0.4] — 2026-12-02
 
 - Works with GenieX 0.12.0, the newest version of the engine that runs the AI
   models on the NPU. Nothing in the app needed to change.
