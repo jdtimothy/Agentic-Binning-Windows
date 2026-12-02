@@ -33,7 +33,11 @@
 //!   the hidden `--test-mode` flag writes one JSON line to stderr with the exact reply text and
 //!   profile. The JSON is used when present; the printed profile is the fallback.
 //! - With `NO_COLOR=1` there is no spinner and no colour codes.
-//! - Sampler flags left at 0 mean "the SDK's default", so min-p is sent as 0.000001 to turn it off.
+//! - min-p is sent as 0.000001 to turn it off. Through v0.11.0 a sampler flag of 0 meant "the SDK's
+//!   default" (0.05 for min-p); v0.12.0 takes 0 as given. The app runs whatever GenieX is
+//!   installed, so it keeps the value both read as off.
+//! - Since v0.12.0 a model is named only as `org/repo` (here with `:precision`): hub URLs are
+//!   refused and short names are gone.
 
 use crate::analysis::{budget, prompt};
 use crate::db::Profile;

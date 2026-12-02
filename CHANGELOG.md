@@ -6,6 +6,11 @@ Android app's where the features match.
 
 ## [Unreleased]
 
+- Works with GenieX 0.12.0, the newest version of the engine that runs the AI
+  models on the NPU. Nothing in the app needed to change.
+- With GenieX 0.11.0 or later, setting up a Snapdragon PC no longer needs the
+  step that imported a certificate for the NPU.
+
 ## [1.0.3] — 2026-11-19
 
 First Windows version, at feature parity with Agentic Binning for Android 1.0.3.
