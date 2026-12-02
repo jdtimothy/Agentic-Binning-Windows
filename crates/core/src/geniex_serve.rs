@@ -19,6 +19,11 @@
 //!   loads the model.
 //! - With `stream` the reply arrives as `data:{...}` lines: one per token, then a line with
 //!   `finish_reason` (`stop` or `length`), then one with `usage` and `timings`, then `data:[DONE]`.
+//!   Since v0.11.0 (read in the source) `usage.prompt_tokens` is the whole prompt, KV-cache reuse
+//!   included, as it was in effect before; `timings` count only the evaluated part.
+//! - Since v0.11.0 the server replays a `<think>` the chat template leaves open, and the reply then
+//!   starts in `reasoning_content`. With `enable_think: false` LFM3's template closes it
+//!   (`<think></think>`), so the reply stays in `content`, the only field read here.
 //! - A request the server refuses is a 400 or 500 with `{"error": "..."}`.
 //! - `--keepalive` unloads the model after that many idle seconds; the next request loads it again.
 //!
@@ -439,7 +444,7 @@ mod tests {
         assert_eq!((body["stream"].as_bool(), body["enable_think"].as_bool()), (Some(true), Some(false)));
         assert_eq!((body["nctx"].as_u64(), body["max_tokens"].as_u64(), body["compute"].as_str()), (Some(16384), Some(520), Some("npu")));
         assert_eq!((body["temperature"].as_f64(), body["top_k"].as_i64(), body["repetition_penalty"].as_f64()), (Some(0.1), Some(50), Some(1.1)));
-        assert!(body["min_p"].as_f64().unwrap() > 0.0, "min_p of 0 would mean the SDK's default");
+        assert!(body["min_p"].as_f64().unwrap() > 0.0, "min_p of 0 means the SDK's default before GenieX v0.12.0");
         assert_eq!(body["grammar_string"], "root ::= \"x\"");
         assert_eq!(body["messages"][0], json!({"role": "system", "content": "sys"}));
         // The frames come first, in order, then the text: the order `geniex infer` gives them.
